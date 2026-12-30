@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.3.0] - 2026-12-30 (Phase 3 — Predictive Analytics)
+### Added
+- Reusable point-in-time feature engineering pipeline (`pipelines/feature_engineering/features.py`) for both Synthetic (USD) and UCI (GBP) datasets with strict `order_date <= ref_date` slicing.
+- Six analytical & predictive modules under `ml/`:
+  - Module 1: Customer Segmentation (`ml/segmentation/train.py` — K-Means `k=4,5,6` vs RFM baseline, silhouette & ARI stability).
+  - Module 2: Reorder Prediction (`ml/reorder/train.py` — 30-day classification comparing median-interval baseline, Logistic Regression, Random Forest, and LightGBM + conditional timing MAE/Median AE).
+  - Module 3: Purchase Frequency & Anomaly Intelligence (`ml/anomaly/train.py` — robust z-score/MAD + Isolation Forest distinguishing positive growth surges from negative deviations).
+  - Module 4: Customer Health & Inactivity Risk (`ml/inactivity/train.py` — 90-day inactivity comparing recency baseline, Logistic Regression, Random Forest, and LightGBM + non-causal SHAP attributions).
+  - Module 5: Market Basket Analysis (`ml/market_basket/train.py` — FP-Growth pair-wise association rules with support, confidence, and lift).
+  - Module 6: Next-Best-Product Recommendations (`ml/recommendations/train.py` — popularity baseline vs cosine co-purchase hybrid, excluding already-purchased items, Precision/Recall/NDCG/HitRate@5 & coverage).
+- End-to-end training & persistence orchestrator (`ml/train_all.py`) generating JSON & Markdown evaluation reports in `reports/model_evaluation/`.
+- Temporal leakage & recommendation exclusion unit tests (`tests/unit/test_ml_leakage.py`).
+
+## [0.2.0] - 2026-12-30 (Phase 2 — Representative Workspace MVP)
+### Added
+- Automatic `.env` loading via `python-dotenv` in `database/session.py`.
+- Phase 2 baseline analytics pipeline (`pipelines/feature_engineering/baseline_analytics.py`): rule-based RFM quintile segmentation, customer-product median-interval reorder baseline with cadence-aware contact statuses, and initial prioritized sales actions.
+- FastAPI backend (`apps/api/`) with signed `HttpOnly` persona session cookies, centralized `require_rep_context()` enforcement, isolated per-visitor demo action overlays, and endpoints for personas, dashboard KPIs/trends/leaderboards, customers, customer profile, reorders, and actions.
+- Security & authorization regression tests (`tests/security/test_authorization.py`).
+- Next.js + TypeScript + Tailwind CSS frontend (`apps/web/`) with SalesPulse Navy/Teal/Slate design system: Persona Selector (`/`), My Dashboard (`/dashboard`), Reorder Intelligence (`/reorders`), Customer Portfolio (`/customers`), Customer Profile (`/customers/[id]`), and My Action Center (`/actions`).
+
 ## [0.1.0] - 2026-12-30 (Phase 1 — Data Foundation)
 ### Added
 - Monorepo directory structure, `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md`, `LICENSE`.

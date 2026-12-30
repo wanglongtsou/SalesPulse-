@@ -1,0 +1,104 @@
+export interface Persona {
+  rep_code: string;
+  name: string;
+  specialization: string;
+  bio: string | null;
+  assigned_customers: number;
+}
+
+export interface Me {
+  session_id: string;
+  role: string;
+  rep_code: string;
+  rep_name: string;
+  specialization: string;
+  is_demo: boolean;
+  dataset_label: string;
+}
+
+export interface Paginated<T> {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, {
+    credentials: "include",
+    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    ...init,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || `Request failed (${res.status})`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export const api = {
+  listPersonas: () => apiFetch<Persona[]>("/api/v1/demo/personas"),
+  selectPersona: (rep_code: string) =>
+    apiFetch<Me>("/api/v1/demo/session", {
+      method: "POST",
+      body: JSON.stringify({ rep_code }),
+    }),
+  getMe: () => apiFetch<Me>("/api/v1/me"),
+  getDashboard: (industry?: string) => {
+    const q = industry ? `?industry=${encodeURIComponent(industry)}` : "";
+    return apiFetch<Record<string, any>>(`/api/v1/dashboard${q}`);
+  },
+  listCustomers: (params: { search?: string; industry?: string; page?: number; page_size?: number }) => {
+    const qs = new URLSearchParams();
+    if (params.search) qs.set("search", params.search);
+    if (params.industry) qs.set("industry", params.industry);
+    qs.set("page", String(params.page ?? 1));
+    qs.set("page_size", String(params.page_size ?? 25));
+    return apiFetch<Paginated<Record<string, any>>>(`/api/v1/customers?${qs.toString()}`);
+  },
+  getCustomer: (id: number) => apiFetch<Record<string, any>>(`/api/v1/customers/${id}`),
+  listReorders: (params: {
+    contact_status?: string;
+    industry?: string;
+    search?: string;
+    page?: number;
+    page_size?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params.contact_status) qs.set("contact_status", params.contact_status);
+    if (params.industry) qs.set("industry", params.industry);
+    if (params.search) qs.set("search", params.search);
+    qs.set("page", String(params.page ?? 1));
+    qs.set("page_size", String(params.page_size ?? 25));
+    return apiFetch<Paginated<Record<string, any>>>(`/api/v1/reorders?${qs.toString()}`);
+  },
+  listActions: (params: {
+    status?: string;
+    priority_tier?: string;
+    search?: string;
+    page?: number;
+    page_size?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params.status) qs.set("status", params.status);
+    if (params.priority_tier) qs.set("priority_tier", params.priority_tier);
+    if (params.search) qs.set("search", params.search);
+    qs.set("page", String(params.page ?? 1));
+    qs.set("page_size", String(params.page_size ?? 25));
+    return apiFetch<Paginated<Record<string, any>>>(`/api/v1/actions?${qs.toString()}`);
+  },
+  updateActionStatus: (action_code: string, status: string, note?: string) =>
+    apiFetch<{ action_code: string; status: string; isolated_demo_session: boolean }>(
+      `/api/v1/actions/${encodeURIComponent(action_code)}/status`,
+      { method: "POST", body: JSON.stringify({ status, note }) }
+    ),
+};
+
+export function fmtUSD(val: number | null | undefined): string {
+  if (val === null || val === undefined || Number.isNaN(val)) return "—";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(val);
+}

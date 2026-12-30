@@ -1,0 +1,142 @@
+{
+  "dataset_code": "synthetic_lifesciences",
+  "dataset_version": "1.0.0",
+  "reference_date": "2026-12-01",
+  "train_snapshots": [
+    "2025-05-31",
+    "2025-08-31",
+    "2025-11-30"
+  ],
+  "test_snapshot": "2026-08-31",
+  "modules": {
+    "segmentation": {
+      "selected_k": 4,
+      "silhouette_by_k": {
+        "k=4": 0.3073,
+        "k=5": 0.266,
+        "k=6": 0.2881
+      },
+      "best_silhouette": 0.3073,
+      "stability_ari": 1.0,
+      "cluster_sizes": {
+        "High-Value Recurring": 584,
+        "Steady Loyal Core": 307,
+        "Dormant Low-Volume": 97,
+        "Growing Accounts": 9
+      },
+      "sample_size": 997,
+      "limitations": "Cluster labels are post-hoc descriptions of centroid characteristics, not ground-truth categories. K-Means assumes roughly spherical clusters."
+    },
+    "reorder_30d": {
+      "module": "reorder_30d",
+      "train_size": 21516,
+      "test_size": 7903,
+      "test_positive_rate": 0.3761,
+      "selected_model": "random_forest",
+      "models": {
+        "baseline_median_interval": {
+          "roc_auc": 0.5034,
+          "pr_auc": 0.3398,
+          "brier_score": 0.3819
+        },
+        "logistic_regression": {
+          "roc_auc": 0.7833,
+          "pr_auc": 0.7038,
+          "brier_score": 0.1802
+        },
+        "random_forest": {
+          "roc_auc": 0.7944,
+          "pr_auc": 0.7129,
+          "brier_score": 0.1755
+        },
+        "lightgbm": {
+          "roc_auc": 0.7831,
+          "pr_auc": 0.6985,
+          "brier_score": 0.1795
+        }
+      },
+      "conditional_timing": {
+        "sample_size_reordered": 5180,
+        "baseline_mae_days": 29.21,
+        "baseline_median_ae_days": 19.0,
+        "note": "Conditional on a future reorder occurring (right-censored pairs excluded)."
+      },
+      "limitations": "Applies only to customer-product pairs with >=2 historical purchase events. Timing error is conditional on a future reorder occurring within observed history."
+    },
+    "anomaly": {
+      "customers_evaluated": 936,
+      "isolation_forest_flagged": 75,
+      "alerts_total": 261,
+      "positive_alerts": 111,
+      "negative_alerts": 150,
+      "limitations": "Anomalies indicate statistical deviations from historical patterns, not proof of a business issue. Isolation Forest scores are uncalibrated rankings, not probabilities."
+    },
+    "inactivity_90d": {
+      "module": "inactivity_90d",
+      "train_size": 2680,
+      "test_size": 900,
+      "test_positive_rate": 0.1078,
+      "selected_model": "random_forest",
+      "models": {
+        "baseline_recency_rule": {
+          "roc_auc": 0.8688,
+          "pr_auc": 0.5509,
+          "brier_score": 0.0811,
+          "f1_at_0_5": 0.555
+        },
+        "logistic_regression": {
+          "roc_auc": 0.955,
+          "pr_auc": 0.7433,
+          "brier_score": 0.051,
+          "f1_at_0_5": 0.5658
+        },
+        "random_forest": {
+          "roc_auc": 0.9721,
+          "pr_auc": 0.8655,
+          "brier_score": 0.0369,
+          "f1_at_0_5": 0.7143
+        },
+        "lightgbm": {
+          "roc_auc": 0.965,
+          "pr_auc": 0.8399,
+          "brier_score": 0.0385,
+          "f1_at_0_5": 0.7059
+        }
+      },
+      "limitations": "Predicts 90-day purchasing inactivity, NOT confirmed customer churn. SHAP attributions reflect statistical associations, not causal effects."
+    },
+    "market_basket": {
+      "total_orders": 51206,
+      "multi_item_orders": 44318,
+      "min_support": 0.002,
+      "min_confidence": 0.08,
+      "min_lift": 1.15,
+      "rules_count": 59,
+      "top_lift": 22.657,
+      "limitations": "Association rule confidence is an observed co-occurrence frequency, not a causal effect or calibrated purchase probability."
+    },
+    "next_best_product": {
+      "module": "next_best_product",
+      "eval_ref_date": "2026-08-31",
+      "eval_customers_with_new_purchases": 51,
+      "selected_model": "hybrid_cosine_popularity",
+      "models": {
+        "popularity_baseline": {
+          "precision_at_5": 0.0118,
+          "recall_at_5": 0.0203,
+          "ndcg_at_5": 0.0516,
+          "hit_rate_at_5": 0.0588,
+          "catalog_coverage": 0.032
+        },
+        "hybrid_cosine_popularity": {
+          "precision_at_5": 0.0196,
+          "recall_at_5": 0.0595,
+          "ndcg_at_5": 0.0668,
+          "hit_rate_at_5": 0.098,
+          "catalog_coverage": 0.412
+        }
+      },
+      "limitations": "Similarity and hybrid scores are ranking signals, not calibrated purchase probabilities. Previously purchased products are excluded from cross-sell recommendations."
+    }
+  }
+}

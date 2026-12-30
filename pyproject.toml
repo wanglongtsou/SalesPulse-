@@ -55,6 +55,9 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+"apps/api/**/*.py" = ["B008"]
+
 [tool.mypy]
 python_version = "3.12"
 warn_return_any = true

@@ -5,23 +5,27 @@ from __future__ import annotations
 import os
 from collections.abc import Generator
 from functools import lru_cache
+from urllib.parse import quote_plus
 
+from dotenv import load_dotenv
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
+
+load_dotenv(override=False)
 
 
 def get_database_url() -> str:
     """Resolve database URL from environment without hardcoding credentials."""
     url = os.getenv("DATABASE_URL")
-    if url:
+    if url and "change-me-local-db-password" not in url:
         return url
     host = os.getenv("POSTGRES_HOST", "127.0.0.1")
     port = os.getenv("POSTGRES_PORT", "5432")
     db = os.getenv("POSTGRES_DB", "salespulse")
     user = os.getenv("POSTGRES_USER", "salespulse_app")
     password = os.getenv("POSTGRES_PASSWORD", "")
-    if password:
-        return f"postgresql+psycopg://{user}:{password}@{host}:{port}/{db}"
+    if password and password != "change-me-local-db-password":
+        return f"postgresql+psycopg://{user}:{quote_plus(password)}@{host}:{port}/{db}"
     return f"postgresql+psycopg://{user}@{host}:{port}/{db}"
 
 
