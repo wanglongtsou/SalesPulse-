@@ -73,6 +73,7 @@ export default function ReordersPage() {
                 <th className="px-4 py-3 text-right">Events</th>
                 <th className="px-4 py-3 text-right">Typical Cycle</th>
                 <th className="px-4 py-3 text-right">Days Since</th>
+                <th className="px-4 py-3 text-right">30d Prob.</th>
                 <th className="px-4 py-3">Contact Status</th>
                 <th className="px-4 py-3">Explanation</th>
               </tr>
@@ -96,6 +97,11 @@ export default function ReordersPage() {
                     {row.median_interval_days ? `${row.median_interval_days}d` : "—"}
                   </td>
                   <td className="px-4 py-3 text-right text-slate-700">{row.days_since_last}d</td>
+                  <td className="px-4 py-3 text-right font-medium text-navy-900">
+                    {row.reorder_prob_30d !== null && row.reorder_prob_30d !== undefined
+                      ? `${(Number(row.reorder_prob_30d) * 100).toFixed(0)}%`
+                      : "—"}
+                  </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <ContactStatusBadge status={row.contact_status} />
                   </td>

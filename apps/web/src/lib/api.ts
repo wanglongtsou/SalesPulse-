@@ -92,6 +92,30 @@ export const api = {
       `/api/v1/actions/${encodeURIComponent(action_code)}/status`,
       { method: "POST", body: JSON.stringify({ status, note }) }
     ),
+  listAnomalies: (params: { direction?: string; severity?: string; search?: string; page?: number; page_size?: number }) => {
+    const qs = new URLSearchParams();
+    if (params.direction) qs.set("direction", params.direction);
+    if (params.severity) qs.set("severity", params.severity);
+    if (params.search) qs.set("search", params.search);
+    qs.set("page", String(params.page ?? 1));
+    qs.set("page_size", String(params.page_size ?? 25));
+    return apiFetch<Paginated<Record<string, any>>>(`/api/v1/anomalies?${qs.toString()}`);
+  },
+  getRecommendations: (params: { search?: string; page?: number; page_size?: number }) => {
+    const qs = new URLSearchParams();
+    if (params.search) qs.set("search", params.search);
+    qs.set("page", String(params.page ?? 1));
+    qs.set("page_size", String(params.page_size ?? 25));
+    return apiFetch<Record<string, any>>(`/api/v1/recommendations?${qs.toString()}`);
+  },
+  listInactivity: (params: { risk_tier?: string; page?: number; page_size?: number }) => {
+    const qs = new URLSearchParams();
+    if (params.risk_tier) qs.set("risk_tier", params.risk_tier);
+    qs.set("page", String(params.page ?? 1));
+    qs.set("page_size", String(params.page_size ?? 25));
+    return apiFetch<Paginated<Record<string, any>>>(`/api/v1/inactivity?${qs.toString()}`);
+  },
+  getModels: () => apiFetch<Record<string, any>>("/api/v1/models"),
 };
 
 export function fmtUSD(val: number | null | undefined): string {

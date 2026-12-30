@@ -8,7 +8,7 @@ from typing import Any
 from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import desc, func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, aliased
 
 from apps.api.auth.session import (
     RequestContext,
@@ -27,14 +27,18 @@ from apps.api.schemas.models import (
 )
 from database.models import (
     ActionHistory,
+    AnomalyAlert,
+    AssociationRule,
     Customer,
     CustomerSegment,
     DatasetVersion,
     DataSource,
+    InactivityPrediction,
     Industry,
     OrderLineItem,
     Product,
     ProductCategory,
+    ProductRecommendation,
     Region,
     ReorderPrediction,
     RepAssignment,
@@ -849,3 +853,214 @@ def update_action_status(
         "status": payload.status,
         "isolated_demo_session": False,
     }
+
+
+@app.get("/api/v1/anomalies", response_model=PaginatedResponse)
+def list_anomalies(
+    direction: str | None = Query(default=None),
+    severity: str | None = Query(default=None),
+    search: str | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=100),
+    ctx: RequestContext = Depends(require_rep_context),
+    db: Session = Depends(get_db),
+) -> PaginatedResponse:
+    """List positive growth surges and negative purchasing deviations for session rep."""
+    dv = _active_synthetic_dv(db)
+    scoped_sub = _rep_customer_ids_subquery(dv.id, ctx.sales_rep_id)
+    q = (
+        select(AnomalyAlert, Customer.company_name, Industry.name)
+        .join(Customer, Customer.id == AnomalyAlert.customer_id)
+        .join(Industry, Industry.id == Customer.industry_id)
+        .where(
+            AnomalyAlert.dataset_version_id == dv.id,
+            AnomalyAlert.customer_id.in_(scoped_sub),
+        )
+    )
+    if direction:
+        q = q.where(AnomalyAlert.direction == direction)
+    if severity:
+        q = q.where(AnomalyAlert.severity == severity)
+    if search:
+        like = f"%{search.strip()}%"
+        q = q.where(or_(Customer.company_name.ilike(like), AnomalyAlert.anomaly_type.ilike(like)))
+
+    total = db.scalar(select(func.count()).select_from(q.subquery())) or 0
+    rows = db.execute(
+        q.order_by(desc(func.abs(AnomalyAlert.deviation_score)))
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+    items = [
+        {
+            "id": a.id,
+            "customer_id": a.customer_id,
+            "customer_name": cname,
+            "industry": iname,
+            "anomaly_type": a.anomaly_type,
+            "direction": a.direction,
+            "severity": a.severity,
+            "observed_value": a.observed_value,
+            "expected_value": a.expected_value,
+            "deviation_score": a.deviation_score,
+            "explanation": a.explanation,
+            "reference_date": a.reference_date.isoformat(),
+        }
+        for a, cname, iname in rows
+    ]
+    return PaginatedResponse(items=items, total=int(total), page=page, page_size=page_size)
+
+
+@app.get("/api/v1/recommendations")
+def get_recommendations(
+    search: str | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=100),
+    ctx: RequestContext = Depends(require_rep_context),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return rep-scoped customer cross-sell recommendations and FP-Growth association rules."""
+    dv = _active_synthetic_dv(db)
+    scoped_sub = _rep_customer_ids_subquery(dv.id, ctx.sales_rep_id)
+    prod_rec = aliased(Product)
+    prod_orig = aliased(Product)
+
+    q = (
+        select(
+            ProductRecommendation,
+            Customer.company_name,
+            Industry.name,
+            prod_rec.name.label("rec_name"),
+            prod_rec.sku.label("rec_sku"),
+            prod_orig.name.label("orig_name"),
+        )
+        .join(Customer, Customer.id == ProductRecommendation.customer_id)
+        .join(Industry, Industry.id == Customer.industry_id)
+        .join(prod_rec, prod_rec.id == ProductRecommendation.recommended_product_id)
+        .outerjoin(prod_orig, prod_orig.id == ProductRecommendation.originating_product_id)
+        .where(
+            ProductRecommendation.dataset_version_id == dv.id,
+            ProductRecommendation.customer_id.in_(scoped_sub),
+            ProductRecommendation.rank <= 3,
+        )
+    )
+    if search:
+        like = f"%{search.strip()}%"
+        q = q.where(or_(Customer.company_name.ilike(like), prod_rec.name.ilike(like)))
+
+    total = db.scalar(select(func.count()).select_from(q.subquery())) or 0
+    rows = db.execute(
+        q.order_by(desc(ProductRecommendation.score))
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+
+    items = [
+        {
+            "customer_id": r.customer_id,
+            "customer_name": cname,
+            "industry": iname,
+            "recommended_product_id": r.recommended_product_id,
+            "recommended_product_name": rname,
+            "recommended_sku": rsku,
+            "originating_product_name": oname,
+            "rank": r.rank,
+            "score": r.score,
+            "score_type": r.score_type,
+            "explanation": r.explanation,
+        }
+        for r, cname, iname, rname, rsku, oname in rows
+    ]
+
+    # Top FP-Growth market basket rules (catalog-level aggregate, no cross-rep leakage)
+    p_ant = aliased(Product)
+    p_con = aliased(Product)
+    rule_rows = db.execute(
+        select(
+            AssociationRule,
+            p_ant.name.label("ant_name"),
+            p_con.name.label("con_name"),
+        )
+        .join(p_ant, p_ant.id == AssociationRule.antecedent_product_id)
+        .join(p_con, p_con.id == AssociationRule.consequent_product_id)
+        .where(AssociationRule.dataset_version_id == dv.id)
+        .order_by(desc(AssociationRule.lift))
+        .limit(25)
+    ).all()
+    rules = [
+        {
+            "antecedent_name": ant_name,
+            "consequent_name": con_name,
+            "support": rule.support,
+            "confidence": rule.confidence,
+            "lift": rule.lift,
+            "support_count": rule.support_count,
+        }
+        for rule, ant_name, con_name in rule_rows
+    ]
+    return {
+        "items": items,
+        "total": int(total),
+        "page": page,
+        "page_size": page_size,
+        "association_rules": rules,
+    }
+
+
+@app.get("/api/v1/inactivity", response_model=PaginatedResponse)
+def list_inactivity_risk(
+    risk_tier: str | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=100),
+    ctx: RequestContext = Depends(require_rep_context),
+    db: Session = Depends(get_db),
+) -> PaginatedResponse:
+    dv = _active_synthetic_dv(db)
+    scoped_sub = _rep_customer_ids_subquery(dv.id, ctx.sales_rep_id)
+    q = (
+        select(InactivityPrediction, Customer.company_name, Industry.name)
+        .join(Customer, Customer.id == InactivityPrediction.customer_id)
+        .join(Industry, Industry.id == Customer.industry_id)
+        .where(
+            InactivityPrediction.dataset_version_id == dv.id,
+            InactivityPrediction.customer_id.in_(scoped_sub),
+        )
+    )
+    if risk_tier:
+        q = q.where(InactivityPrediction.risk_tier == risk_tier)
+    total = db.scalar(select(func.count()).select_from(q.subquery())) or 0
+    rows = db.execute(
+        q.order_by(desc(InactivityPrediction.inactivity_prob))
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+    items = [
+        {
+            "customer_id": ip.customer_id,
+            "customer_name": cname,
+            "industry": iname,
+            "horizon_days": ip.horizon_days,
+            "inactivity_prob": ip.inactivity_prob,
+            "risk_tier": ip.risk_tier,
+            "explanation": ip.explanation,
+            "shap_factors": ip.shap_json or [],
+        }
+        for ip, cname, iname in rows
+    ]
+    return PaginatedResponse(items=items, total=int(total), page=page, page_size=page_size)
+
+
+@app.get("/api/v1/models")
+def get_model_insights() -> dict[str, Any]:
+    """Return latest chronological synthetic model evaluation report (aggregate metrics only)."""
+    import json
+    from pathlib import Path
+
+    report_path = Path("reports/model_evaluation/synthetic_evaluation_report.json")
+    if not report_path.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Model evaluation report not generated yet. Run `uv run python -m ml.train_all`.",
+        )
+    data: dict[str, Any] = json.loads(report_path.read_text(encoding="utf-8"))
+    return data

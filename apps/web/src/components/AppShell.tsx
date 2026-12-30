@@ -6,9 +6,12 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
+  BrainCircuit,
   CheckSquare,
   LayoutDashboard,
   RefreshCcw,
+  ShoppingBag,
+  TrendingUp,
   Users,
   ArrowLeftRight,
 } from "lucide-react";
@@ -17,8 +20,11 @@ import { api, Me } from "@/lib/api";
 const NAV_ITEMS = [
   { href: "/dashboard", label: "My Dashboard", icon: LayoutDashboard },
   { href: "/reorders", label: "Reorder Intelligence", icon: RefreshCcw },
+  { href: "/frequency", label: "Purchase Frequency", icon: TrendingUp },
+  { href: "/recommendations", label: "Recommendations", icon: ShoppingBag },
   { href: "/customers", label: "Customer Portfolio", icon: Users },
   { href: "/actions", label: "My Action Center", icon: CheckSquare },
+  { href: "/models", label: "Model Insights", icon: BrainCircuit },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

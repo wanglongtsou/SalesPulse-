@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-30 (Phase 4 — Integrated Sales Decision Support)
+### Added
+- FastAPI rep-scoped endpoints for `/api/v1/anomalies`, `/api/v1/recommendations` (cross-sell + FP-Growth market basket rules), `/api/v1/inactivity` (90d risk + SHAP factors), and `/api/v1/models` (chronological evaluation report).
+- Next.js pages: Purchase Frequency & Anomalies (`/frequency`), Product Recommendations & Market Basket (`/recommendations`), Model Insights (`/models`).
+- Upgraded `/reorders` to display real ML `30d Prob.` predictions alongside cadence rules.
+
 ## [0.3.0] - 2026-12-30 (Phase 3 — Predictive Analytics)
 ### Added
 - Reusable point-in-time feature engineering pipeline (`pipelines/feature_engineering/features.py`) for both Synthetic (USD) and UCI (GBP) datasets with strict `order_date <= ref_date` slicing.
