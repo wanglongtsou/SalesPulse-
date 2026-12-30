@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node / Next.js
+node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/dist/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Data & Large Artifacts (keep small CI fixtures tracked via !exceptions)
+data/raw/synthetic/*
+data/raw/uci/*
+data/processed/*
+data/demo/*
+!data/raw/synthetic/.gitkeep
+!data/raw/uci/.gitkeep
+!data/processed/.gitkeep
+!data/demo/.gitkeep
+!data/reference/ci_fixture/
+
+# Models & Backups
+models/*
+!models/.gitkeep
+*.pkl
+*.joblib
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+playwright-report/
+test-results/

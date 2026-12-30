@@ -1,0 +1,27 @@
+{
+  "dataset_code": "synthetic_lifesciences_ci",
+  "version": "1.0.0-ci",
+  "currency": "USD",
+  "seed": 123,
+  "period_start": "2023-12-01",
+  "period_end": "2026-11-30",
+  "reference_date": "2026-12-01",
+  "is_ci_fixture": true,
+  "row_counts": {
+    "representatives": 4,
+    "products": 60,
+    "customers": 80,
+    "sales_orders": 3768,
+    "order_line_items": 11381,
+    "simulation_ground_truth": 80
+  },
+  "checksums": {
+    "representatives.parquet": "c3cf2ff46571e870dd60544ced52c710481c46a875659ff2737b85e36c442cbf",
+    "products.parquet": "19b7e0a7c470908d23cdda45851810ea09f5746a5eedba79f80aff822ec3cb2a",
+    "customers.parquet": "e50f6d1b41cb7190905154f15fcc14df7e9be5e2f94205b5e79c3f4331c07e6f",
+    "sales_orders.parquet": "c9817cdedc83efa94b2f4462ab417ad0b370d3f4171df303830f4be4ab67ed14",
+    "order_line_items.parquet": "de1dd3c0126dd337383eec392ca545e9a155a7d65f1b3f1ac5999ae95f94b783",
+    "simulation_ground_truth.parquet": "abe112ff90cef2507092e08e79d4831f0673f4976ecd3331875f9ebe988d86a4"
+  },
+  "generated_at": "2026-12-30T22:23:30.906745+00:00"
+}

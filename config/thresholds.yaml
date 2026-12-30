@@ -1,0 +1,33 @@
+# Analytical Thresholds & Prediction Horizons (Configurable)
+
+horizons:
+  reorder_days: 30
+  inactivity_days: 90
+  recommendation_days: 90
+
+eligibility:
+  min_events_for_reorder: 2
+  min_events_for_inactivity: 2
+  inactivity_active_lookback_days: 365
+
+frequency_classification:
+  monthly_max_median_days: 45
+  quarterly_max_median_days: 120
+  semiannual_max_median_days: 220
+  annual_max_median_days: 420
+  irregular_cv_threshold: 0.65
+
+contact_status:
+  contact_now_min_days_until: -45
+  contact_now_max_days_until: 7
+  contact_now_max_cycle_ratio: 1.8
+  contact_soon_max_days_until: 30
+  upcoming_max_days_until: 60
+  reengage_min_cycle_ratio: 2.0
+  reengage_min_days_since: 180
+
+anomaly:
+  robust_z_threshold: 2.5
+  min_history_events: 3
+  min_spend_delta_ratio: 0.30
+  isolation_forest_contamination: 0.08

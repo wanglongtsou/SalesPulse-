@@ -1,0 +1,150 @@
+# SalesPulse Synthetic Life Sciences B2B Dataset Configuration
+# All entities, names, prices, and behaviors are completely fictional.
+
+dataset:
+  code: "synthetic_lifesciences"
+  version: "1.0.0"
+  currency: "USD"
+  seed: 42
+  period_start: "2023-12-01"
+  period_end: "2026-11-30"
+  reference_date: "2026-12-01"
+  description: "Independently generated synthetic B2B life sciences distributor dataset (36 months)."
+
+targets:
+  total_customers: 1000
+  total_reps: 4
+  total_products: 250
+  approx_orders: 50000
+  approx_line_items: 150000
+  cancellation_rate: 0.022
+  return_line_rate: 0.026
+
+ci_fixture:
+  code: "synthetic_lifesciences_ci"
+  version: "1.0.0-ci"
+  seed: 123
+  total_customers: 80
+  total_products: 60
+  target_avg_orders_per_customer: 24
+
+regions:
+  - code: "NE"
+    name: "Northeast"
+  - code: "MA"
+    name: "Mid-Atlantic"
+  - code: "SE"
+    name: "Southeast"
+  - code: "MW"
+    name: "Midwest"
+  - code: "SW"
+    name: "Southwest"
+  - code: "W"
+    name: "West"
+
+representatives:
+  - code: "REP-01"
+    name: "Alex Morgan"
+    email: "alex.morgan@salespulse-demo.example"
+    specialization: "Academic & Research Markets"
+    target_customers: 260
+    bio: "Manages university, grant-funded research institute, and academic core laboratory accounts with seasonal purchasing cycles."
+  - code: "REP-02"
+    name: "Jordan Chen"
+    email: "jordan.chen@salespulse-demo.example"
+    specialization: "Pharma & Biotechnology"
+    target_customers: 240
+    bio: "Oversees biopharma, contract research, and diagnostics development accounts featuring high-value recurring production materials."
+  - code: "REP-03"
+    name: "Morgan Patel"
+    email: "morgan.patel@salespulse-demo.example"
+    specialization: "Healthcare & Public Sector"
+    target_customers: 280
+    bio: "Supports hospital clinical labs, diagnostic testing centers, and government public health agencies with budget-cycle procurement."
+  - code: "REP-04"
+    name: "Taylor Brooks"
+    email: "taylor.brooks@salespulse-demo.example"
+    specialization: "Industrial & Distribution Markets"
+    target_customers: 220
+    bio: "Handles industrial QC testing labs and regional distributors characterized by bulk multi-product replenishment orders."
+
+industries:
+  - code: "academia"
+    name: "Academia & Research"
+    allocations: { "REP-01": 110, "REP-02": 20, "REP-03": 20, "REP-04": 10 }
+    avg_order_lines: 2.6
+    order_value_scale: 0.78
+    cadence_weights: { monthly: 0.36, quarterly: 0.30, semiannual: 0.14, annual: 0.05, irregular: 0.10, one_time: 0.05 }
+    seasonality: [1.05, 0.92, 0.98, 1.02, 1.12, 0.88, 0.78, 0.95, 1.25, 1.15, 1.02, 0.88]
+    preferred_categories: ["lab_consumables", "antibodies_antigens", "sample_prep", "cell_culture", "chromatography", "microbiology"]
+  - code: "pharma_biotech"
+    name: "Pharma & Biotechnology"
+    allocations: { "REP-01": 45, "REP-02": 100, "REP-03": 25, "REP-04": 20 }
+    avg_order_lines: 3.1
+    order_value_scale: 1.55
+    cadence_weights: { monthly: 0.48, quarterly: 0.28, semiannual: 0.08, annual: 0.03, irregular: 0.09, one_time: 0.04 }
+    seasonality: [1.02, 1.00, 1.05, 1.02, 1.00, 1.06, 0.94, 0.95, 1.04, 1.02, 0.98, 0.92]
+    preferred_categories: ["bioprocess", "antibodies_antigens", "diagnostic_reagents", "cell_culture", "chromatography", "analytical_chem"]
+  - code: "diagnostics_mfg"
+    name: "Diagnostics Manufacturers"
+    allocations: { "REP-01": 20, "REP-02": 65, "REP-03": 35, "REP-04": 15 }
+    avg_order_lines: 3.0
+    order_value_scale: 1.38
+    cadence_weights: { monthly: 0.46, quarterly: 0.28, semiannual: 0.09, annual: 0.04, irregular: 0.09, one_time: 0.04 }
+    seasonality: [1.04, 1.00, 1.04, 1.02, 1.02, 1.00, 0.96, 0.96, 1.02, 1.02, 0.98, 0.94]
+    preferred_categories: ["diagnostic_reagents", "diagnostic_membranes", "antibodies_antigens", "filtration", "sample_prep"]
+  - code: "hospitals_clinical"
+    name: "Hospitals & Clinical Labs"
+    allocations: { "REP-01": 25, "REP-02": 15, "REP-03": 95, "REP-04": 10 }
+    avg_order_lines: 3.2
+    order_value_scale: 1.12
+    cadence_weights: { monthly: 0.50, quarterly: 0.24, semiannual: 0.07, annual: 0.03, irregular: 0.11, one_time: 0.05 }
+    seasonality: [1.10, 1.06, 1.02, 0.96, 0.94, 0.92, 0.90, 0.94, 1.02, 1.06, 1.04, 1.04]
+    preferred_categories: ["diagnostic_reagents", "lab_consumables", "sample_prep", "microbiology", "water_purification"]
+  - code: "gov_public_health"
+    name: "Government & Public Health"
+    allocations: { "REP-01": 35, "REP-02": 10, "REP-03": 70, "REP-04": 15 }
+    avg_order_lines: 2.9
+    order_value_scale: 1.25
+    cadence_weights: { monthly: 0.28, quarterly: 0.30, semiannual: 0.16, annual: 0.08, irregular: 0.13, one_time: 0.05 }
+    seasonality: [0.85, 0.88, 0.96, 0.95, 0.98, 1.12, 0.96, 1.04, 1.32, 1.05, 0.98, 0.91]
+    preferred_categories: ["diagnostic_reagents", "microbiology", "sample_prep", "filtration", "lab_consumables"]
+  - code: "industrial_testing"
+    name: "Industrial & Testing"
+    allocations: { "REP-01": 10, "REP-02": 15, "REP-03": 20, "REP-04": 100 }
+    avg_order_lines: 3.0
+    order_value_scale: 1.18
+    cadence_weights: { monthly: 0.42, quarterly: 0.30, semiannual: 0.10, annual: 0.04, irregular: 0.09, one_time: 0.05 }
+    seasonality: [0.96, 0.98, 1.02, 1.05, 1.06, 1.04, 0.98, 1.00, 1.02, 1.02, 0.96, 0.91]
+    preferred_categories: ["industrial_testing", "filtration", "analytical_chem", "chromatography", "water_purification"]
+  - code: "dealers_distributors"
+    name: "Dealers & Distributors"
+    allocations: { "REP-01": 10, "REP-02": 10, "REP-03": 10, "REP-04": 45 }
+    avg_order_lines: 4.1
+    order_value_scale: 1.48
+    cadence_weights: { monthly: 0.46, quarterly: 0.28, semiannual: 0.08, annual: 0.02, irregular: 0.12, one_time: 0.04 }
+    seasonality: [1.00, 0.96, 1.04, 1.02, 1.02, 1.02, 0.96, 1.02, 1.06, 1.02, 0.96, 0.92]
+    preferred_categories: ["lab_consumables", "filtration", "sample_prep", "industrial_testing", "diagnostic_reagents", "microbiology"]
+  - code: "other"
+    name: "Other"
+    allocations: { "REP-01": 5, "REP-02": 5, "REP-03": 5, "REP-04": 5 }
+    avg_order_lines: 2.3
+    order_value_scale: 0.90
+    cadence_weights: { monthly: 0.25, quarterly: 0.25, semiannual: 0.15, annual: 0.10, irregular: 0.15, one_time: 0.10 }
+    seasonality: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    preferred_categories: ["lab_consumables", "sample_prep", "water_purification", "analytical_chem"]
+
+product_categories:
+  - { code: "diagnostic_reagents", name: "Diagnostic Reagents", count: 24, price_range: [65, 420], margin_range: [0.42, 0.62], consumable: true }
+  - { code: "antibodies_antigens", name: "Antibodies & Antigens", count: 22, price_range: [180, 980], margin_range: [0.50, 0.70], consumable: true }
+  - { code: "diagnostic_membranes", name: "Diagnostic Membranes", count: 16, price_range: [95, 520], margin_range: [0.38, 0.56], consumable: true }
+  - { code: "filtration", name: "Filtration Products", count: 22, price_range: [45, 340], margin_range: [0.35, 0.54], consumable: true }
+  - { code: "sample_prep", name: "Sample Preparation Supplies", count: 20, price_range: [38, 285], margin_range: [0.36, 0.55], consumable: true }
+  - { code: "lab_consumables", name: "Laboratory Consumables", count: 26, price_range: [18, 165], margin_range: [0.28, 0.46], consumable: true }
+  - { code: "cell_culture", name: "Cell Culture Supplies", count: 18, price_range: [55, 410], margin_range: [0.40, 0.58], consumable: true }
+  - { code: "bioprocess", name: "Bioprocess Materials", count: 16, price_range: [220, 1450], margin_range: [0.44, 0.64], consumable: true }
+  - { code: "chromatography", name: "Chromatography Consumables", count: 20, price_range: [110, 760], margin_range: [0.42, 0.60], consumable: true }
+  - { code: "analytical_chem", name: "Analytical Chemistry Supplies", count: 18, price_range: [48, 390], margin_range: [0.36, 0.54], consumable: true }
+  - { code: "microbiology", name: "Microbiology Products", count: 18, price_range: [32, 240], margin_range: [0.34, 0.52], consumable: true }
+  - { code: "water_purification", name: "Lab Water Purification Consumables", count: 12, price_range: [85, 620], margin_range: [0.38, 0.56], consumable: true }
+  - { code: "industrial_testing", name: "Industrial Testing Products", count: 18, price_range: [58, 460], margin_range: [0.34, 0.52], consumable: true }

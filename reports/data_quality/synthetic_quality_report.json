@@ -1,0 +1,91 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check_name": "rep_count",
+      "passed": true,
+      "metric_value": "4",
+      "detail": "Expected 4 reps"
+    },
+    {
+      "check_name": "customer_count",
+      "passed": true,
+      "metric_value": "1000",
+      "detail": "Expected 1000 customers"
+    },
+    {
+      "check_name": "unique_complete_rep_ownership",
+      "passed": true,
+      "metric_value": "1000/1000",
+      "detail": ""
+    },
+    {
+      "check_name": "exact_industry_rep_matrix",
+      "passed": true,
+      "metric_value": "OK",
+      "detail": ""
+    },
+    {
+      "check_name": "referential_integrity",
+      "passed": true,
+      "metric_value": "cust=True, order=True, sku=True",
+      "detail": ""
+    },
+    {
+      "check_name": "date_coverage_within_period",
+      "passed": true,
+      "metric_value": "2023-12-01 to 2026-11-30",
+      "detail": "Allowed 2023-12-01..2026-11-30"
+    },
+    {
+      "check_name": "quantity_sign_semantics",
+      "passed": true,
+      "metric_value": "non_return_pos=True, return_neg=True",
+      "detail": ""
+    },
+    {
+      "check_name": "order_line_net_sales_reconciliation",
+      "passed": true,
+      "metric_value": "max_diff=0.0000",
+      "detail": ""
+    },
+    {
+      "check_name": "no_ground_truth_in_commercial_tables",
+      "passed": true,
+      "metric_value": "clean",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "currency": "USD",
+    "representatives": 4,
+    "products": 250,
+    "customers": 1000,
+    "orders_total": 52375,
+    "orders_completed": 51206,
+    "orders_cancelled": 1169,
+    "line_items_total": 163546,
+    "return_lines": 4005,
+    "gross_sales_completed": 166472624.12,
+    "net_sales_completed": 158117167.88,
+    "date_min": "2023-12-01",
+    "date_max": "2026-11-30",
+    "avg_lines_per_order": 3.12
+  },
+  "rep_portfolio_counts": {
+    "REP-01": 260,
+    "REP-02": 240,
+    "REP-03": 280,
+    "REP-04": 220
+  },
+  "industry_counts": {
+    "academia": 160,
+    "dealers_distributors": 75,
+    "diagnostics_mfg": 135,
+    "gov_public_health": 130,
+    "hospitals_clinical": 145,
+    "industrial_testing": 145,
+    "other": 20,
+    "pharma_biotech": 190
+  }
+}

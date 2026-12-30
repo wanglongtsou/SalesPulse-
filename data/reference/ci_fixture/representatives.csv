@@ -1,0 +1,5 @@
+code,name,email,specialization,target_customers,bio
+REP-01,Alex Morgan,alex.morgan@salespulse-demo.example,Academic & Research Markets,260,"Manages university, grant-funded research institute, and academic core laboratory accounts with seasonal purchasing cycles."
+REP-02,Jordan Chen,jordan.chen@salespulse-demo.example,Pharma & Biotechnology,240,"Oversees biopharma, contract research, and diagnostics development accounts featuring high-value recurring production materials."
+REP-03,Morgan Patel,morgan.patel@salespulse-demo.example,Healthcare & Public Sector,280,"Supports hospital clinical labs, diagnostic testing centers, and government public health agencies with budget-cycle procurement."
+REP-04,Taylor Brooks,taylor.brooks@salespulse-demo.example,Industrial & Distribution Markets,220,Handles industrial QC testing labs and regional distributors characterized by bulk multi-product replenishment orders.

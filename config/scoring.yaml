@@ -1,0 +1,18 @@
+# Next-Best-Action Heuristic Priority Scoring Weights
+# Priority score (0-100) is a business heuristic, NOT a conversion probability.
+
+weights:
+  urgency: 0.35
+  business_value: 0.30
+  prediction_reliability: 0.20
+  relationship_relevance: 0.15
+
+priority_tiers:
+  critical_min: 80
+  high_min: 65
+  medium_min: 45
+  low_min: 0
+
+missing_value_defaults:
+  prediction_reliability: 0.35
+  relationship_relevance: 0.50

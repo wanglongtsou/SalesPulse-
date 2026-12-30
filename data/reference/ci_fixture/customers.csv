@@ -1,0 +1,81 @@
+customer_code,company_name,industry_code,industry_name,region_code,country,org_size,account_created_date,assigned_rep_code,status
+CUST-0001,Trident Medical School Core,academia,Academia & Research,NE,United States,Mid-Market,2023-01-05,REP-01,active
+CUST-0002,Westbridge Life Sciences College,academia,Academia & Research,W,United States,Mid-Market,2024-12-13,REP-01,active
+CUST-0003,Coastal University BioLab,academia,Academia & Research,SW,United States,Small,2023-07-15,REP-01,active
+CUST-0004,Lakeview Research Institute,academia,Academia & Research,MA,United States,Small,2020-04-19,REP-01,active
+CUST-0005,Westbridge Medical School Core,academia,Academia & Research,SE,United States,Small,2021-03-26,REP-01,active
+CUST-0006,Beacon Life Sciences College,academia,Academia & Research,SW,United States,Small,2022-04-20,REP-01,active
+CUST-0007,Bridgewater University BioLab,academia,Academia & Research,SW,United States,Small,2023-01-14,REP-01,active
+CUST-0008,Coastal Medical School Core,academia,Academia & Research,MA,United States,Small,2020-08-10,REP-01,active
+CUST-0009,Meridian University BioLab,academia,Academia & Research,SW,United States,Small,2023-06-09,REP-01,active
+CUST-0010,Crestline Life Sciences College,academia,Academia & Research,SW,United States,Mid-Market,2021-03-30,REP-02,active
+CUST-0011,Oakridge State Genomics Center,academia,Academia & Research,SW,United States,Enterprise,2022-10-28,REP-02,active
+CUST-0012,Riverbend Molecular Sciences Dept,academia,Academia & Research,NE,United States,Small,2026-02-11,REP-03,active
+CUST-0013,Seaboard State Genomics Center,academia,Academia & Research,MA,United States,Small,2022-03-28,REP-03,active
+CUST-0014,Lakeview State Genomics Center,academia,Academia & Research,NE,United States,Small,2023-07-05,REP-04,active
+CUST-0015,Beacon Biologics,pharma_biotech,Pharma & Biotechnology,MW,United States,Mid-Market,2020-02-08,REP-01,active
+CUST-0016,Landmark Therapeutics,pharma_biotech,Pharma & Biotechnology,MA,United States,Mid-Market,2023-09-03,REP-01,active
+CUST-0017,Lakeview Therapeutics,pharma_biotech,Pharma & Biotechnology,NE,United States,Mid-Market,2020-02-07,REP-01,active
+CUST-0018,Harborview Therapeutics,pharma_biotech,Pharma & Biotechnology,MW,United States,Enterprise,2020-03-02,REP-01,active
+CUST-0019,Pacific Molecular Pharma,pharma_biotech,Pharma & Biotechnology,NE,United States,Mid-Market,2020-03-29,REP-02,active
+CUST-0020,Valley Therapeutics,pharma_biotech,Pharma & Biotechnology,MA,United States,Mid-Market,2023-03-23,REP-02,active
+CUST-0021,Pinnacle BioDiscovery Labs,pharma_biotech,Pharma & Biotechnology,MA,United States,Enterprise,2022-09-28,REP-02,active
+CUST-0022,Clearview Molecular Pharma,pharma_biotech,Pharma & Biotechnology,NE,United States,Mid-Market,2023-08-09,REP-02,active
+CUST-0023,Meridian BioDiscovery Labs,pharma_biotech,Pharma & Biotechnology,MW,United States,Small,2025-03-01,REP-02,active
+CUST-0024,Landmark Biopharma,pharma_biotech,Pharma & Biotechnology,W,United States,Small,2021-02-24,REP-02,active
+CUST-0025,Evergreen Biopharma,pharma_biotech,Pharma & Biotechnology,MA,United States,Mid-Market,2023-03-31,REP-02,active
+CUST-0026,Redwood Molecular Pharma,pharma_biotech,Pharma & Biotechnology,MA,United States,Small,2021-06-01,REP-02,active
+CUST-0027,Granite Biopharma,pharma_biotech,Pharma & Biotechnology,SW,United States,Small,2023-10-30,REP-03,active
+CUST-0028,Granite Biologics,pharma_biotech,Pharma & Biotechnology,NE,United States,Enterprise,2020-11-25,REP-03,active
+CUST-0029,Keystone Biopharma,pharma_biotech,Pharma & Biotechnology,SW,United States,Enterprise,2026-04-21,REP-04,active
+CUST-0030,Valley Biologics,pharma_biotech,Pharma & Biotechnology,NE,United States,Mid-Market,2025-07-24,REP-04,active
+CUST-0031,Coastal Diagnostic Solutions,diagnostics_mfg,Diagnostics Manufacturers,MW,United States,Mid-Market,2022-07-31,REP-01,active
+CUST-0032,Valley In Vitro Tech,diagnostics_mfg,Diagnostics Manufacturers,NE,United States,Small,2020-07-07,REP-01,active
+CUST-0033,Lakeview Molecular Assays,diagnostics_mfg,Diagnostics Manufacturers,MW,United States,Small,2023-09-26,REP-02,active
+CUST-0034,Lakeview Diagnostic Solutions,diagnostics_mfg,Diagnostics Manufacturers,NE,United States,Mid-Market,2025-08-25,REP-02,active
+CUST-0035,Westbridge Diagnostics,diagnostics_mfg,Diagnostics Manufacturers,NE,United States,Small,2023-01-25,REP-02,active
+CUST-0036,Harbor Assay Systems,diagnostics_mfg,Diagnostics Manufacturers,NE,United States,Enterprise,2023-06-01,REP-02,active
+CUST-0037,Landmark In Vitro Tech,diagnostics_mfg,Diagnostics Manufacturers,NE,United States,Enterprise,2021-05-09,REP-02,active
+CUST-0038,Willow Diagnostic Solutions,diagnostics_mfg,Diagnostics Manufacturers,SE,United States,Mid-Market,2022-07-20,REP-03,active
+CUST-0039,Northgate Diagnostic Solutions,diagnostics_mfg,Diagnostics Manufacturers,SE,United States,Mid-Market,2020-07-26,REP-03,active
+CUST-0040,Harborview Molecular Assays,diagnostics_mfg,Diagnostics Manufacturers,W,United States,Small,2024-04-15,REP-03,active
+CUST-0041,Clearview Diagnostic Solutions,diagnostics_mfg,Diagnostics Manufacturers,MA,United States,Enterprise,2022-12-14,REP-04,active
+CUST-0042,Riverbend Regional Hospital,hospitals_clinical,Hospitals & Clinical Labs,SW,United States,Small,2024-05-16,REP-01,active
+CUST-0043,Evergreen Medical Center Lab,hospitals_clinical,Hospitals & Clinical Labs,SE,United States,Enterprise,2026-03-31,REP-01,active
+CUST-0044,Redwood Regional Hospital,hospitals_clinical,Hospitals & Clinical Labs,W,United States,Enterprise,2022-12-11,REP-02,active
+CUST-0045,Apex Health System Lab,hospitals_clinical,Hospitals & Clinical Labs,SE,United States,Mid-Market,2021-02-04,REP-03,active
+CUST-0046,Pinnacle Medical Center Lab,hospitals_clinical,Hospitals & Clinical Labs,SE,United States,Small,2023-09-11,REP-03,active
+CUST-0047,Valley Medical Center Lab,hospitals_clinical,Hospitals & Clinical Labs,SE,United States,Mid-Market,2021-01-14,REP-03,active
+CUST-0048,Oakridge Medical Center Lab,hospitals_clinical,Hospitals & Clinical Labs,SW,United States,Small,2021-01-25,REP-03,active
+CUST-0049,Bridgewater Clinical Core Lab,hospitals_clinical,Hospitals & Clinical Labs,SW,United States,Mid-Market,2023-08-02,REP-03,active
+CUST-0050,Northgate Regional Hospital,hospitals_clinical,Hospitals & Clinical Labs,SW,United States,Mid-Market,2022-03-21,REP-03,active
+CUST-0051,Valley Reference Diagnostics,hospitals_clinical,Hospitals & Clinical Labs,MW,United States,Small,2021-03-08,REP-03,active
+CUST-0052,Lakeview Clinical Core Lab,hospitals_clinical,Hospitals & Clinical Labs,NE,United States,Enterprise,2021-07-01,REP-03,active
+CUST-0053,Coastal Health System Lab,hospitals_clinical,Hospitals & Clinical Labs,SW,United States,Small,2023-10-27,REP-04,active
+CUST-0054,Clearview Environmental Health Dept,gov_public_health,Government & Public Health,SW,United States,Small,2021-10-21,REP-01,active
+CUST-0055,Vanguard Public Health Lab,gov_public_health,Government & Public Health,SW,United States,Small,2023-10-24,REP-01,active
+CUST-0056,Oakridge State Testing Agency,gov_public_health,Government & Public Health,SE,United States,Mid-Market,2023-06-26,REP-01,active
+CUST-0057,Harborview State Testing Agency,gov_public_health,Government & Public Health,MW,United States,Small,2021-02-10,REP-02,active
+CUST-0058,Summit Municipal BioLab,gov_public_health,Government & Public Health,SE,United States,Mid-Market,2021-04-11,REP-03,active
+CUST-0059,Pacific State Testing Agency,gov_public_health,Government & Public Health,MA,United States,Small,2022-01-10,REP-03,active
+CUST-0060,Crestline Municipal BioLab,gov_public_health,Government & Public Health,MW,United States,Mid-Market,2023-04-20,REP-03,active
+CUST-0061,Beacon Regional Health Bureau,gov_public_health,Government & Public Health,MW,United States,Enterprise,2021-05-30,REP-03,active
+CUST-0062,Bridgewater Epidemiology Center,gov_public_health,Government & Public Health,NE,United States,Mid-Market,2021-05-06,REP-03,active
+CUST-0063,Meridian State Testing Agency,gov_public_health,Government & Public Health,MA,United States,Mid-Market,2021-07-19,REP-03,active
+CUST-0064,Evergreen State Testing Agency,gov_public_health,Government & Public Health,W,United States,Small,2022-02-01,REP-04,active
+CUST-0065,Landmark Analytical Testing,industrial_testing,Industrial & Testing,NE,United States,Mid-Market,2021-09-05,REP-01,active
+CUST-0066,Crestline Analytical Testing,industrial_testing,Industrial & Testing,SW,United States,Mid-Market,2020-11-10,REP-02,active
+CUST-0067,Cedar Environmental QA,industrial_testing,Industrial & Testing,MW,United States,Small,2023-02-22,REP-03,active
+CUST-0068,Coastal Process Testing Group,industrial_testing,Industrial & Testing,SW,United States,Mid-Market,2021-06-04,REP-03,active
+CUST-0069,Landmark Industrial Inspection,industrial_testing,Industrial & Testing,MA,United States,Mid-Market,2021-08-24,REP-04,active
+CUST-0070,Riverbend Materials Lab,industrial_testing,Industrial & Testing,SW,United States,Mid-Market,2021-01-09,REP-04,active
+CUST-0071,Westbridge Process Testing Group,industrial_testing,Industrial & Testing,SE,United States,Mid-Market,2022-04-12,REP-04,active
+CUST-0072,Trident Process Testing Group,industrial_testing,Industrial & Testing,W,United States,Mid-Market,2022-12-28,REP-04,active
+CUST-0073,Summit Industrial Inspection,industrial_testing,Industrial & Testing,MW,United States,Mid-Market,2022-09-24,REP-04,active
+CUST-0074,Valley Industrial Inspection,industrial_testing,Industrial & Testing,MA,United States,Small,2021-10-21,REP-04,active
+CUST-0075,Meridian Process Testing Group,industrial_testing,Industrial & Testing,NE,United States,Small,2023-09-29,REP-04,active
+CUST-0076,Valley Process Testing Group,industrial_testing,Industrial & Testing,W,United States,Enterprise,2022-07-25,REP-04,active
+CUST-0077,Alder BioSupply Partners,dealers_distributors,Dealers & Distributors,NE,United States,Mid-Market,2023-02-12,REP-01,active
+CUST-0078,Lakeview Regional Lab Supply,dealers_distributors,Dealers & Distributors,NE,United States,Small,2021-06-02,REP-02,active
+CUST-0079,Willow Technical Distributors,dealers_distributors,Dealers & Distributors,NE,United States,Mid-Market,2025-10-22,REP-03,active
+CUST-0080,Meridian Regional Lab Supply,dealers_distributors,Dealers & Distributors,MW,United States,Small,2020-12-15,REP-04,active
