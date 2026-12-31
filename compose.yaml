@@ -1,0 +1,46 @@
+# SalesPulse — Optional Docker Compose Local Environment
+# Primary local path on Windows uses native PostgreSQL 18 (see docs/INSTALLATION.md).
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: salespulse
+      POSTGRES_USER: salespulse_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-db-password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - salespulse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U salespulse_app -d salespulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    environment:
+      APP_MODE: local
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://salespulse_app:${POSTGRES_PASSWORD:-change-me-local-db-password}@db:5432/salespulse
+      CORS_ORIGINS: http://127.0.0.1:3001,http://localhost:3001
+    ports:
+      - "8001:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api
+
+volumes:
+  salespulse_pgdata:

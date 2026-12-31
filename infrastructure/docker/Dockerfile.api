@@ -1,0 +1,21 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    APP_MODE=demo \
+    APP_ENV=production
+
+COPY pyproject.toml uv.lock README.md ./
+RUN pip install --no-cache-dir uv && uv sync --frozen --no-dev --no-editable || pip install --no-cache-dir .
+
+COPY apps ./apps
+COPY database ./database
+COPY pipelines ./pipelines
+COPY ml ./ml
+COPY recommendation_engine ./recommendation_engine
+COPY config ./config
+COPY reports ./reports
+
+EXPOSE 8001
+CMD ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8001"]

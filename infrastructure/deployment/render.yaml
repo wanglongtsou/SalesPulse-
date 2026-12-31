@@ -1,0 +1,21 @@
+# Render Free Blueprint ($0/month target)
+# NOTE: Spins down after 15 minutes idle (~20-60s cold start).
+# Actual public deployment requires explicit user approval.
+
+services:
+  - type: web
+    name: salespulse-api
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn apps.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_MODE
+        value: demo
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:///data/demo/salespulse_demo.sqlite
+      - key: SESSION_SECRET_KEY
+        generateValue: true

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.0] - 2026-12-30 (Phase 6 — Production Readiness)
+### Added
+- Read-only SQLite public demo snapshot exporter (`scripts/export_demo.py`) enforcing physical exclusion of `sim_truth`, `users`, `audit_logs`, and `rep_notes`.
+- Dockerfiles (`infrastructure/docker/Dockerfile.{api,web}`), `compose.yaml`, Render Free blueprint (`infrastructure/deployment/render.yaml`), and GitHub Actions CI (`.github/workflows/ci.yml`).
+- Operational & security documentation (`docs/SECURITY.md`, `docs/DEPLOYMENT.md`, `docs/HOSTING_COSTS.md`, `docs/INSTALLATION.md`).
+
 ## [0.5.0] - 2026-12-30 (Phase 5 — UCI Real-Data Benchmark Lab)
 ### Added
 - Dedicated UCI Online Retail II ingestion & audit adapter (`pipelines/ingestion/uci_adapter.py`) preserving GBP currency, SHA-256 checksum, deduplication, cancellation/return/non-merchandise audit flags, and QA reports.
