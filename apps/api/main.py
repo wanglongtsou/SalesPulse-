@@ -25,14 +25,17 @@ from apps.api.schemas.models import (
     PaginatedResponse,
     PersonaOut,
 )
+from apps.api.services.nih_client import search_nih_grants
 from database.models import (
     ActionHistory,
     AnomalyAlert,
     AssociationRule,
     Customer,
+    CustomerCollaborator,
     CustomerSegment,
     DatasetVersion,
     DataSource,
+    ExternalSignal,
     InactivityPrediction,
     Industry,
     OrderLineItem,
@@ -1083,3 +1086,150 @@ def get_uci_benchmark() -> dict[str, Any]:
         "data_quality": json.loads(qa_path.read_text(encoding="utf-8")) if qa_path.exists() else None,
         "evaluation": json.loads(eval_path.read_text(encoding="utf-8")) if eval_path.exists() else None,
     }
+
+
+@app.get("/api/v1/signals")
+def list_portfolio_signals(
+    signal_type: str | None = Query(default=None),
+    tier: str | None = Query(default=None),
+    small_only: bool = Query(default=False),
+    search: str | None = Query(default=None),
+    ctx: RequestContext = Depends(require_rep_context),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Return rep-scoped synthetic external triggers, Seed & Grow scores, and collaborator links.
+
+    Security rule: collaborators owned by OTHER reps are anonymized so zero customer
+    names, IDs, or revenue figures leak across territories.
+    """
+    dv = _active_synthetic_dv(db)
+    scoped_sub = _rep_customer_ids_subquery(dv.id, ctx.sales_rep_id)
+    q = (
+        select(ExternalSignal, Customer.company_name, Customer.org_size, Industry.name)
+        .join(Customer, Customer.id == ExternalSignal.customer_id)
+        .join(Industry, Industry.id == Customer.industry_id)
+        .where(
+            ExternalSignal.dataset_version_id == dv.id,
+            ExternalSignal.customer_id.in_(scoped_sub),
+        )
+    )
+    if signal_type:
+        q = q.where(ExternalSignal.signal_type == signal_type)
+    if tier:
+        q = q.where(ExternalSignal.seed_and_grow_tier == tier)
+    if small_only:
+        q = q.where(Customer.org_size == "Small")
+    if search:
+        like = f"%{search.strip()}%"
+        q = q.where(
+            or_(
+                Customer.company_name.ilike(like),
+                ExternalSignal.headline.ilike(like),
+                ExternalSignal.summary.ilike(like),
+            )
+        )
+
+    rows = db.execute(
+        q.order_by(desc(ExternalSignal.seed_and_grow_score), desc(ExternalSignal.signal_date))
+    ).all()
+
+    lead_ids = [int(s.customer_id) for s, _, _, _ in rows]
+    collabs_by_lead: dict[int, list[dict[str, Any]]] = {}
+    if lead_ids:
+        collab_rows = db.execute(
+            select(
+                CustomerCollaborator,
+                Customer.id,
+                Customer.company_name,
+                Customer.org_size,
+                Industry.name,
+                RepAssignment.sales_rep_id,
+            )
+            .join(Customer, Customer.id == CustomerCollaborator.collaborator_customer_id)
+            .join(Industry, Industry.id == Customer.industry_id)
+            .join(
+                RepAssignment,
+                (RepAssignment.customer_id == Customer.id) & (RepAssignment.is_active.is_(True)),
+            )
+            .where(
+                CustomerCollaborator.dataset_version_id == dv.id,
+                CustomerCollaborator.lead_customer_id.in_(lead_ids),
+            )
+        ).all()
+        for cc, col_cid, col_name, col_size, col_ind, col_rep_id in collab_rows:
+            same_rep = int(col_rep_id) == ctx.sales_rep_id
+            collabs_by_lead.setdefault(int(cc.lead_customer_id), []).append(
+                {
+                    "relationship_type": cc.relationship_type,
+                    "is_in_my_portfolio": same_rep,
+                    "collaborator_customer_id": int(col_cid) if same_rep else None,
+                    "collaborator_name": col_name if same_rep else f"Partner {col_ind} Lab",
+                    "org_size": col_size,
+                    "industry": col_ind,
+                    "territory_note": None if same_rep else "Managed by another territory",
+                }
+            )
+
+    items = [
+        {
+            "signal_code": s.signal_code,
+            "customer_id": s.customer_id,
+            "customer_name": cname,
+            "org_size": org_size,
+            "industry": iname,
+            "signal_type": s.signal_type,
+            "headline": s.headline,
+            "summary": s.summary,
+            "source_name": s.source_name,
+            "signal_date": s.signal_date.isoformat(),
+            "award_amount_usd": float(s.award_amount_usd) if s.award_amount_usd is not None else None,
+            "matched_categories": s.matched_categories_json or [],
+            "recommended_skus": s.recommended_skus_json or [],
+            "seed_and_grow_score": s.seed_and_grow_score,
+            "seed_and_grow_tier": s.seed_and_grow_tier,
+            "score_components": s.score_components_json or {},
+            "is_synthetic": True,
+            "collaborators": collabs_by_lead.get(int(s.customer_id), []),
+        }
+        for s, cname, org_size, iname in rows
+    ]
+
+    high_potential = sum(1 for i in items if i["seed_and_grow_tier"] == "High Potential Seed")
+    small_labs = sum(1 for i in items if i["org_size"] == "Small")
+    collab_count = sum(len(collabs_by_lead.get(lid, [])) for lid in lead_ids)
+
+    return {
+        "rep_code": ctx.rep_code,
+        "rep_name": ctx.rep_name,
+        "kpis": {
+            "total_signals": len(items),
+            "high_potential_seeds": high_potential,
+            "small_lab_signals": small_labs,
+            "collaborator_links": collab_count,
+        },
+        "items": items,
+        "disclosure": (
+            "Simulated external trigger events (Synthetic Signal Demo) for fictional accounts. "
+            "Seed & Grow score (0-100) is a business heuristic, not a guaranteed growth probability."
+        ),
+    }
+
+
+@app.get("/api/v1/signals/nih")
+def explore_nih_grants(
+    q: str = Query(..., min_length=2, max_length=80),
+    min_amount: int = Query(default=100_000, ge=0, le=50_000_000),
+    limit: int = Query(default=8, ge=1, le=10),
+) -> dict[str, Any]:
+    """Live read-only search against the official free NIH RePORTER v2 API."""
+    import httpx
+
+    try:
+        return search_nih_grants(query=q, min_amount=min_amount, limit=limit)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except httpx.HTTPError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="NIH RePORTER API is temporarily unavailable or timed out. Please retry shortly.",
+        ) from exc

@@ -14,16 +14,18 @@ import json
 import sqlite3
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import Table, select
 
 from database.models import (
     AnomalyAlert,
     AssociationRule,
     Base,
     Customer,
+    CustomerCollaborator,
     CustomerSegment,
     DatasetVersion,
     DataSource,
+    ExternalSignal,
     InactivityPrediction,
     Industry,
     OrderLineItem,
@@ -60,6 +62,8 @@ ALLOWED_TABLES = [
     AssociationRule,
     ProductRecommendation,
     SalesAction,
+    ExternalSignal,
+    CustomerCollaborator,
 ]
 
 FORBIDDEN_TABLE_NAMES = {"customer_events", "users", "audit_logs", "rep_notes"}
@@ -77,7 +81,10 @@ def export_demo_sqlite(
     src_sf = get_session_factory(source_db_url)
     dst_url = f"sqlite:///{output_path.resolve().as_posix()}"
     dst_engine = get_engine(dst_url)
-    Base.metadata.create_all(dst_engine, tables=[m.__table__ for m in ALLOWED_TABLES])
+    Base.metadata.create_all(
+        dst_engine,
+        tables=[t for m in ALLOWED_TABLES if isinstance((t := m.__table__), Table)],
+    )
     dst_sf = get_session_factory(dst_url)
 
     counts: dict[str, int] = {}

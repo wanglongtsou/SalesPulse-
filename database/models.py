@@ -535,6 +535,64 @@ class AppSetting(Base, TimestampMixin):
 
 
 # ---------------------------------------------------------------------------
+# Phase 8 — External Signals, Collaborator Network & Seed-and-Grow
+# ---------------------------------------------------------------------------
+
+
+class ExternalSignal(Base, TimestampMixin):
+    """Simulated external trigger events (grants, funding, expansions, milestones).
+
+    Strictly labeled as ``is_synthetic=True`` when generated for the demo portfolio;
+    real NIH RePORTER queries are fetched live and NEVER mixed into fictional accounts.
+    """
+
+    __tablename__ = "external_signals"
+    __table_args__ = (
+        UniqueConstraint("dataset_version_id", "signal_code", name="uq_signal_ds_code"),
+        Index("ix_signals_cust_date", "customer_id", "signal_date"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    signal_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    dataset_version_id: Mapped[int] = mapped_column(ForeignKey("dataset_versions.id"), nullable=False)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
+    signal_type: Mapped[str] = mapped_column(String(48), nullable=False)
+    headline: Mapped[str] = mapped_column(String(280), nullable=False)
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    source_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    signal_date: Mapped[date] = mapped_column(Date, nullable=False)
+    award_amount_usd: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    matched_categories_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
+    recommended_skus_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
+    seed_and_grow_score: Mapped[float] = mapped_column(Float, nullable=False)
+    seed_and_grow_tier: Mapped[str] = mapped_column(String(32), nullable=False)
+    score_components_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    is_synthetic: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class CustomerCollaborator(Base, TimestampMixin):
+    """Partner / co-PI / spinout links connecting grant winners to collaborating accounts."""
+
+    __tablename__ = "customer_collaborators"
+    __table_args__ = (
+        UniqueConstraint(
+            "dataset_version_id",
+            "lead_customer_id",
+            "collaborator_customer_id",
+            name="uq_collab_pair",
+        ),
+        Index("ix_collab_lead", "lead_customer_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    dataset_version_id: Mapped[int] = mapped_column(ForeignKey("dataset_versions.id"), nullable=False)
+    lead_customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
+    collaborator_customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
+    relationship_type: Mapped[str] = mapped_column(String(48), nullable=False)
+    shared_program_title: Mapped[str] = mapped_column(String(240), nullable=False)
+
+
+# ---------------------------------------------------------------------------
 # Restricted Synthetic Ground Truth (Separate Schema: sim_truth)
 # NEVER exported to public demo or used in model feature matrices.
 # ---------------------------------------------------------------------------

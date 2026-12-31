@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.0] - 2026-12-31 (Phase 8 — Signal Intelligence & Seed-and-Grow Engine)
+### Added
+- Zero-cost, explainable life-sciences ontology matcher & Seed & Grow heuristic scorer (`recommendation_engine/signal_matcher.py`).
+- ORM models `ExternalSignal` and `CustomerCollaborator` (`database/models.py`), added to `scripts/export_demo.py` allow-list.
+- Reproducible synthetic trigger & collaborator generator (`pipelines/generation/signal_generator.py`).
+- Live read-only NIH RePORTER v2 API client (`apps/api/services/nih_client.py`) with 15-min TTL cache and 6s timeout.
+- FastAPI endpoints `GET /api/v1/signals` (with cross-territory collaborator anonymization) and `GET /api/v1/signals/nih`.
+- Next.js `/signals` page with **Portfolio Signals & Seed & Grow** (Synthetic) and **Live NIH Grant Explorer** (Real Public Data) tabs.
+- Unit, caching, and cross-territory security tests (`tests/unit/test_signals.py`).
+
 ## [1.0.0] - 2026-12-30 (Phase 7 — Portfolio Finalization & Release)
 ### Added
 - Finalized recruiter-ready `README.md` with verified dual-dataset benchmark tables (Synthetic USD & UCI Online Retail II GBP).

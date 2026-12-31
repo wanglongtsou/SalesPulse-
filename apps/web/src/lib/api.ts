@@ -117,6 +117,18 @@ export const api = {
   },
   getModels: () => apiFetch<Record<string, any>>("/api/v1/models"),
   getBenchmark: () => apiFetch<Record<string, any>>("/api/v1/benchmark"),
+  listSignals: (params: { signal_type?: string; tier?: string; small_only?: boolean; search?: string }) => {
+    const qs = new URLSearchParams();
+    if (params.signal_type) qs.set("signal_type", params.signal_type);
+    if (params.tier) qs.set("tier", params.tier);
+    if (params.small_only) qs.set("small_only", "true");
+    if (params.search) qs.set("search", params.search);
+    return apiFetch<Record<string, any>>(`/api/v1/signals?${qs.toString()}`);
+  },
+  searchNihGrants: (q: string, min_amount = 100000, limit = 8) => {
+    const qs = new URLSearchParams({ q, min_amount: String(min_amount), limit: String(limit) });
+    return apiFetch<Record<string, any>>(`/api/v1/signals/nih?${qs.toString()}`);
+  },
 };
 
 export function fmtUSD(val: number | null | undefined): string {

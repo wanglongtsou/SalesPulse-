@@ -120,12 +120,20 @@ export default function HomePage() {
             life sciences data and publicly available transactional data. It is not affiliated with
             any former employer and does not contain proprietary company or customer information.
           </p>
-          <a
-            href="/benchmark"
-            className="shrink-0 font-medium text-teal-300 underline-offset-4 hover:text-teal-200 hover:underline"
-          >
-            Open UCI Benchmark Lab (GBP) →
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-4">
+            <a
+              href="/signals?tab=nih"
+              className="font-medium text-teal-300 underline-offset-4 hover:text-teal-200 hover:underline"
+            >
+              Live NIH Grant Explorer →
+            </a>
+            <a
+              href="/benchmark"
+              className="font-medium text-teal-300 underline-offset-4 hover:text-teal-200 hover:underline"
+            >
+              UCI Benchmark Lab (GBP) →
+            </a>
+          </div>
         </footer>
       </div>
     </div>
