@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.0] - 2026-12-30 (Phase 7 — Portfolio Finalization & Release)
+### Added
+- Finalized recruiter-ready `README.md` with verified dual-dataset benchmark tables (Synthetic USD & UCI Online Retail II GBP).
+- Guided 3–5 minute demo script (`docs/DEMO_WALKTHROUGH.md`) and applied analytics case study (`docs/CASE_STUDY.md`).
+
 ## [0.6.0] - 2026-12-30 (Phase 6 — Production Readiness)
 ### Added
 - Read-only SQLite public demo snapshot exporter (`scripts/export_demo.py`) enforcing physical exclusion of `sim_truth`, `users`, `audit_logs`, and `rep_notes`.
