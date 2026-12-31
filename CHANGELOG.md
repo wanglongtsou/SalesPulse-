@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-12-30 (Phase 5 — UCI Real-Data Benchmark Lab)
+### Added
+- Dedicated UCI Online Retail II ingestion & audit adapter (`pipelines/ingestion/uci_adapter.py`) preserving GBP currency, SHA-256 checksum, deduplication, cancellation/return/non-merchandise audit flags, and QA reports.
+- Independent chronological benchmark runner (`ml/train_uci.py`) reusing shared ML modules with backtest snapshot `2011-08-31`.
+- FastAPI `GET /api/v1/benchmark` endpoint and Next.js `/benchmark` Benchmark Lab UI linked from both the landing page and sidebar.
+
 ## [0.4.0] - 2026-12-30 (Phase 4 — Integrated Sales Decision Support)
 ### Added
 - FastAPI rep-scoped endpoints for `/api/v1/anomalies`, `/api/v1/recommendations` (cross-sell + FP-Growth market basket rules), `/api/v1/inactivity` (90d risk + SHAP factors), and `/api/v1/models` (chronological evaluation report).

@@ -8,6 +8,7 @@ import {
   BarChart3,
   BrainCircuit,
   CheckSquare,
+  FlaskConical,
   LayoutDashboard,
   RefreshCcw,
   ShoppingBag,
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { href: "/customers", label: "Customer Portfolio", icon: Users },
   { href: "/actions", label: "My Action Center", icon: CheckSquare },
   { href: "/models", label: "Model Insights", icon: BrainCircuit },
+  { href: "/benchmark", label: "Benchmark Lab (GBP)", icon: FlaskConical },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

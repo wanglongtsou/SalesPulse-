@@ -116,6 +116,7 @@ export const api = {
     return apiFetch<Paginated<Record<string, any>>>(`/api/v1/inactivity?${qs.toString()}`);
   },
   getModels: () => apiFetch<Record<string, any>>("/api/v1/models"),
+  getBenchmark: () => apiFetch<Record<string, any>>("/api/v1/benchmark"),
 };
 
 export function fmtUSD(val: number | null | undefined): string {

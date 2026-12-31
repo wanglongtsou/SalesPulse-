@@ -1,0 +1,143 @@
+{
+  "dataset": "UCI Online Retail II",
+  "currency": "GBP",
+  "license": "CC BY 4.0 (Daqing Chen, 2012, DOI: 10.24432/C5CG6D)",
+  "train_snapshots": [
+    "2010-11-30",
+    "2011-02-28",
+    "2011-05-31"
+  ],
+  "backtest_snapshot": "2011-08-31",
+  "disclosure": "Real-world commercial transaction benchmark (GBP). Performance on UCI Online Retail II must NOT be represented as proof of equivalent performance in the life sciences industry.",
+  "modules": {
+    "segmentation": {
+      "selected_k": 4,
+      "silhouette_by_k": {
+        "k=4": 0.3154,
+        "k=5": 0.2899,
+        "k=6": 0.2774
+      },
+      "best_silhouette": 0.3154,
+      "stability_ari": 0.9925,
+      "cluster_sizes": {
+        "Dormant Low-Volume": 2672,
+        "Steady Loyal Core": 1493,
+        "Occasional Purchasers": 1058,
+        "High-Value Recurring": 1
+      },
+      "sample_size": 5224,
+      "limitations": "Cluster labels are post-hoc descriptions of centroid characteristics, not ground-truth categories. K-Means assumes roughly spherical clusters."
+    },
+    "reorder_30d": {
+      "module": "reorder_30d",
+      "train_size": 204886,
+      "test_size": 93548,
+      "test_positive_rate": 0.0935,
+      "selected_model": "random_forest",
+      "models": {
+        "baseline_median_interval": {
+          "roc_auc": 0.3836,
+          "pr_auc": 0.0693,
+          "brier_score": 0.6271
+        },
+        "logistic_regression": {
+          "roc_auc": 0.7588,
+          "pr_auc": 0.2985,
+          "brier_score": 0.0758
+        },
+        "random_forest": {
+          "roc_auc": 0.7621,
+          "pr_auc": 0.3172,
+          "brier_score": 0.0753
+        },
+        "lightgbm": {
+          "roc_auc": 0.7618,
+          "pr_auc": 0.3125,
+          "brier_score": 0.0754
+        }
+      },
+      "conditional_timing": {
+        "sample_size_reordered": 21708,
+        "baseline_mae_days": 50.36,
+        "baseline_median_ae_days": 36.0,
+        "note": "Conditional on a future reorder occurring (right-censored pairs excluded)."
+      },
+      "limitations": "Applies only to customer-product pairs with >=2 historical purchase events. Timing error is conditional on a future reorder occurring within observed history."
+    },
+    "anomaly": {
+      "customers_evaluated": 2762,
+      "isolation_forest_flagged": 221,
+      "alerts_total": 926,
+      "positive_alerts": 52,
+      "negative_alerts": 874,
+      "limitations": "Anomalies indicate statistical deviations from historical patterns, not proof of a business issue. Isolation Forest scores are uncalibrated rankings, not probabilities."
+    },
+    "inactivity_90d": {
+      "module": "inactivity_90d",
+      "train_size": 9017,
+      "test_size": 3334,
+      "test_positive_rate": 0.437,
+      "selected_model": "logistic_regression",
+      "models": {
+        "baseline_recency_rule": {
+          "roc_auc": 0.6974,
+          "pr_auc": 0.6196,
+          "brier_score": 0.2677,
+          "f1_at_0_5": 0.6242
+        },
+        "logistic_regression": {
+          "roc_auc": 0.7524,
+          "pr_auc": 0.6668,
+          "brier_score": 0.2151,
+          "f1_at_0_5": 0.6827
+        },
+        "random_forest": {
+          "roc_auc": 0.7587,
+          "pr_auc": 0.6631,
+          "brier_score": 0.2168,
+          "f1_at_0_5": 0.698
+        },
+        "lightgbm": {
+          "roc_auc": 0.7544,
+          "pr_auc": 0.6461,
+          "brier_score": 0.2216,
+          "f1_at_0_5": 0.6985
+        }
+      },
+      "limitations": "Predicts 90-day purchasing inactivity, NOT confirmed customer churn. SHAP attributions reflect statistical associations, not causal effects."
+    },
+    "market_basket": {
+      "total_orders": 29534,
+      "multi_item_orders": 27232,
+      "min_support": 0.01,
+      "min_confidence": 0.2,
+      "min_lift": 2.0,
+      "rules_count": 200,
+      "top_lift": 54.522,
+      "limitations": "Association rule confidence is an observed co-occurrence frequency, not a causal effect or calibrated purchase probability."
+    },
+    "next_best_product": {
+      "module": "next_best_product",
+      "eval_ref_date": "2011-08-31",
+      "eval_customers_with_new_purchases": 2744,
+      "selected_model": "hybrid_cosine_popularity",
+      "models": {
+        "popularity_baseline": {
+          "precision_at_5": 0.0622,
+          "recall_at_5": 0.013,
+          "ndcg_at_5": 0.1455,
+          "hit_rate_at_5": 0.2449,
+          "catalog_coverage": 0.0102
+        },
+        "hybrid_cosine_popularity": {
+          "precision_at_5": 0.0822,
+          "recall_at_5": 0.0206,
+          "ndcg_at_5": 0.1908,
+          "hit_rate_at_5": 0.2945,
+          "catalog_coverage": 0.1982
+        }
+      },
+      "limitations": "Similarity and hybrid scores are ranking signals, not calibrated purchase probabilities. Previously purchased products are excluded from cross-sell recommendations."
+    }
+  }
+}

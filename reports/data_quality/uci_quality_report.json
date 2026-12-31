@@ -1,0 +1,36 @@
+{
+  "dataset": "UCI Online Retail II",
+  "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "doi": "10.24432/C5CG6D",
+  "license": "CC BY 4.0",
+  "currency": "GBP",
+  "file_name": "online_retail_II.xlsx",
+  "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "processed_at": "2026-12-30T23:21:49.802039+00:00",
+  "sheets": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "raw_row_count": 1067371,
+  "exact_duplicates_removed": 34335,
+  "after_dedup_count": 1033036,
+  "audit_flags": {
+    "cancelled_invoices_rows": 19104,
+    "negative_qty_non_cancel_rows": 3393,
+    "non_positive_price_rows": 6019,
+    "missing_customer_id_rows": 235151,
+    "missing_description_rows": 4275,
+    "non_merchandise_rows": 5807
+  },
+  "customer_clean_summary": {
+    "rows": 794165,
+    "completed_positive_rows": 776579,
+    "unique_customers": 5852,
+    "unique_invoices": 36594,
+    "unique_stock_codes": 4620,
+    "date_min": "2009-12-01",
+    "date_max": "2011-12-09",
+    "completed_revenue_gbp": 17068582.72
+  },
+  "notes": "Cancellations (invoice prefix 'C') and non-merchandise stock codes are excluded from customer-level purchase events and market basket modeling. Missing Customer ID rows are retained in uci_audited_all.parquet for aggregate audit only."
+}

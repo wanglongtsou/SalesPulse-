@@ -114,10 +114,18 @@ export default function HomePage() {
           </div>
         )}
 
-        <footer className="mt-14 border-t border-slate-800 pt-6 text-xs leading-relaxed text-slate-400">
-          SalesPulse is an independent predictive sales intelligence demonstration using synthetic
-          life sciences data and publicly available transactional data. It is not affiliated with
-          any former employer and does not contain proprietary company or customer information.
+        <footer className="mt-14 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs leading-relaxed text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            SalesPulse is an independent predictive sales intelligence demonstration using synthetic
+            life sciences data and publicly available transactional data. It is not affiliated with
+            any former employer and does not contain proprietary company or customer information.
+          </p>
+          <a
+            href="/benchmark"
+            className="shrink-0 font-medium text-teal-300 underline-offset-4 hover:text-teal-200 hover:underline"
+          >
+            Open UCI Benchmark Lab (GBP) →
+          </a>
         </footer>
       </div>
     </div>

@@ -1064,3 +1064,22 @@ def get_model_insights() -> dict[str, Any]:
         )
     data: dict[str, Any] = json.loads(report_path.read_text(encoding="utf-8"))
     return data
+
+
+@app.get("/api/v1/benchmark")
+def get_uci_benchmark() -> dict[str, Any]:
+    """Return public UCI Online Retail II (GBP) QA summary and chronological benchmark results."""
+    import json
+    from pathlib import Path
+
+    qa_path = Path("reports/data_quality/uci_quality_report.json")
+    eval_path = Path("reports/model_evaluation/uci_evaluation_report.json")
+    return {
+        "available": qa_path.exists() or eval_path.exists(),
+        "currency": "GBP",
+        "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+        "doi": "10.24432/C5CG6D",
+        "license": "CC BY 4.0",
+        "data_quality": json.loads(qa_path.read_text(encoding="utf-8")) if qa_path.exists() else None,
+        "evaluation": json.loads(eval_path.read_text(encoding="utf-8")) if eval_path.exists() else None,
+    }
