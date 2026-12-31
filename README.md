@@ -2,6 +2,8 @@
 
 **Proactive Sales Intelligence & Decision Support Platform for Life Sciences**
 
+> **Live Demo ($0/mo Render Free):** https://salespulse-web-yn2w.onrender.com/ *(allow ~20–60s cold start if idle)*
+>
 > **Disclosure:** SalesPulse is an independent predictive sales intelligence portfolio project using exclusively **synthetic life sciences data (USD)** and the publicly licensed **UCI Online Retail II dataset (GBP, CC BY 4.0)**. It is not affiliated with any former employer and contains no proprietary company, pricing, or customer information.
 
 ---
